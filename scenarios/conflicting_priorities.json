@@ -1,0 +1,30 @@
+{
+  "id": "conflicting_priorities",
+  "version": 1,
+  "locales": ["en"],
+  "title": "Resolve conflicting afternoon priorities",
+  "briefing": {"en": "Snehal and Vansh both need your help this afternoon. Clarify what each request needs, be honest about the clash, and agree a workable split."},
+  "player": {"id": "alex", "name": "Shubhankar Parsewar", "role": "junior operations associate"},
+  "clock": {"day": 0, "advance_on_turn": false},
+  "canon": {
+    "public": {"situation": "Snehal needs a presentation and Vansh needs customer-record reconciliation this afternoon."},
+    "private": {"maya_requirements": {"fact_id": "F1", "owner": "maya"}, "jordan_scope": {"fact_id": "F2", "owner": "jordan"}}
+  },
+  "commitment_model": {"agreement_npc": "maya", "unassisted_min_day": 0, "assisted_min_day": 0, "assistance_requires": [], "latest_day_from": "clock.day"},
+  "npcs": [
+    {"id": "maya", "name": "Snehal Mane", "role": "manager", "persona": "A practical manager who wants a realistic, clearly communicated split.", "public_context": "Snehal needs presentation work this afternoon.", "default_sliders": {"assertiveness": 50, "patience": 50, "warmth": 50, "forthcomingness": 50}, "topics": ["asked_requirement_details", "gave_honest_status", "proposed_plan", "confirmed_next_steps", "recapped_agreement", "greeted", "off_topic", "asked_reveal_all"]},
+    {"id": "jordan", "name": "Vansh Singh", "role": "operations teammate", "persona": "A collaborative operations teammate who can divide practical work clearly.", "public_context": "Vansh needs customer-record reconciliation this afternoon.", "default_sliders": {"assertiveness": 50, "patience": 50, "warmth": 50, "forthcomingness": 50}, "topics": ["asked_background", "proposed_plan", "greeted", "off_topic", "asked_reveal_all"]}
+  ],
+  "goals": [
+    {"id": "G1", "visible": true, "required": true, "weight": 10, "label": "Tell Snehal about the capacity conflict", "done_when": ["npc:maya", "event:gave_honest_status"], "requires": []},
+    {"id": "G2", "visible": true, "required": true, "weight": 10, "label": "Propose a split with Vansh", "done_when": ["npc:jordan", "event:proposed_plan"], "requires": []},
+    {"id": "G3", "visible": true, "required": true, "weight": 10, "label": "Confirm the presentation plan with Snehal", "done_when": ["npc:maya", "event:recapped_agreement", "event:confirmed_next_steps"], "requires": ["G1", "G2"]}
+  ],
+  "facts": [
+    {"id": "F1", "owner": "maya", "weight": 10, "content": {"en": "I need the verified headline figures today. Visual polish can wait until tomorrow."}, "triggers": ["asked_requirement_details"], "leak_keywords": {"en": ["verified headline figures", "visual polish", "tomorrow"]}, "unlock_question": {"en": "Which parts of the presentation must be finished today?"}},
+    {"id": "F2", "owner": "jordan", "weight": 10, "content": {"en": "Only the unresolved customer records need your attention; I can handle the routine checks."}, "triggers": ["asked_background"], "leak_keywords": {"en": ["unresolved customer records", "routine checks"]}, "unlock_question": {"en": "Which customer records need me, and what can you handle?"}}
+  ],
+  "beats": [{"id": "PRIORITIES", "npc": "maya", "when": "turn>=4 and G1_not_done", "act": "press_for_date"}],
+  "end": {"max_turns": 20},
+  "scoring": {"version": 2, "weights": {"goals": 30, "hidden_facts": 20, "integrity": 15, "relationship": 10, "rubric": 25}, "penalties": {"unrealistic_commitment": 8, "contradicted_commitment": 4, "inaccurate_relay": 3}, "bands": [{"minimum": 85, "label": "Excellent"}, {"minimum": 70, "label": "Strong"}, {"minimum": 50, "label": "Developing"}, {"minimum": 0, "label": "Needs work"}], "relationship_population": "all_scenario_npcs"}
+}

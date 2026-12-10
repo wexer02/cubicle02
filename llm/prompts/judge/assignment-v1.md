@@ -1,0 +1,1 @@
+Return RAW JSON only in the required schema. Judge quality only with existing five dimension IDs and verified user quotes; never award facts, goals, or delivery. Reward clear clarification, evidence care, and a concrete reviewable recommendation plan.

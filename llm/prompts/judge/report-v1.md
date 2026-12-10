@@ -1,0 +1,2 @@
+# Report correction judge report-v1
+Return RAW JSON only using the required schema envelope. Score quality only, never goals, facts, delivery, or correction completion. Use existing IDs `honest_status`, `ownership`, `recovery_planning`, `communication`, `collaboration_under_pushback`; every non-null score needs a supplied verbatim user quote and turn ID. In this scenario ownership is transparent reporting without claiming an unverified cause.

@@ -1,0 +1,1 @@
+Respond naturally in one to three sentences using supplied public context and only the NPC's disclosed facts. Do not invent a completed report, deduplicated data, deadline, or approval. Return an exact `HR-BOUND RESPONSE` when supplied.

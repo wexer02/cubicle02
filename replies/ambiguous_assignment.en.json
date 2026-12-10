@@ -1,0 +1,156 @@
+{
+  "entries": [
+    {
+      "id": "maya-greet",
+      "npc": "maya",
+      "act": "greet",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What decision should the feedback review help with?"
+        },
+        {
+          "id": "one-alternative",
+          "text": "What decision should the feedback review help with?"
+        }
+      ]
+    },
+    {
+      "id": "maya-accept",
+      "npc": "maya",
+      "act": "accept_plan",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "clarify-one",
+          "text": "Let us clarify the proposed next step before agreeing."
+        },
+        {
+          "id": "clarify-two",
+          "text": "Please explain the next step you want us to agree."
+        }
+      ]
+    },
+    {
+      "id": "maya-reveal",
+      "npc": "maya",
+      "act": "reveal_fact:F1",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "I need a recommendation on which onboarding problem to fix first, supported by examples rather than an exhaustive summary."
+        },
+        {
+          "id": "one-alternative",
+          "text": "I need a recommendation on which onboarding problem to fix first, supported by examples rather than an exhaustive summary."
+        }
+      ]
+    },
+    {
+      "id": "maya-fallback",
+      "npc": "maya",
+      "act": "fallback_clarify",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Could you clarify the decision this review should support?"
+        },
+        {
+          "id": "one-alternative",
+          "text": "Could you clarify the decision this review should support?"
+        }
+      ]
+    },
+    {
+      "id": "jordan-greet",
+      "npc": "jordan",
+      "act": "greet",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What evidence check would be useful?"
+        },
+        {
+          "id": "one-alternative",
+          "text": "What evidence check would be useful?"
+        }
+      ]
+    },
+    {
+      "id": "jordan-accept",
+      "npc": "jordan",
+      "act": "accept_plan",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "clarify-one",
+          "text": "Let us clarify the proposed next step before agreeing."
+        },
+        {
+          "id": "clarify-two",
+          "text": "Please explain the next step you want us to agree."
+        }
+      ]
+    },
+    {
+      "id": "jordan-reveal",
+      "npc": "jordan",
+      "act": "reveal_fact:F2",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "The export contains duplicate submissions, so raw comment counts exaggerate one complaint."
+        },
+        {
+          "id": "one-alternative",
+          "text": "The export contains duplicate submissions, so raw comment counts exaggerate one complaint."
+        }
+      ]
+    },
+    {
+      "id": "jordan-fallback",
+      "npc": "jordan",
+      "act": "fallback_clarify",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Could you say what evidence you want to validate?"
+        },
+        {
+          "id": "one-alternative",
+          "text": "Could you say what evidence you want to validate?"
+        }
+      ]
+    }
+  ]
+}

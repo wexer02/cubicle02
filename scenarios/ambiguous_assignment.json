@@ -1,0 +1,218 @@
+{
+  "id": "ambiguous_assignment",
+  "version": 1,
+  "locales": [
+    "en"
+  ],
+  "title": "Clarify an ambiguous feedback assignment",
+  "briefing": {
+    "en": "You drafted a long customer-feedback summary, but the expected result is unclear. Clarify the decision, check the evidence, and agree a useful revised deliverable."
+  },
+  "player": {
+    "id": "alex",
+    "name": "Shubhankar Parsewar",
+    "role": "new employee"
+  },
+  "clock": {
+    "day": 0,
+    "advance_on_turn": false
+  },
+  "canon": {
+    "public": {
+      "situation": "The expected result for a customer-feedback review is unclear."
+    },
+    "private": {
+      "manager_need": {
+        "fact_id": "F1",
+        "owner": "maya"
+      },
+      "data_limit": {
+        "fact_id": "F2",
+        "owner": "jordan"
+      }
+    }
+  },
+  "commitment_model": {
+    "agreement_npc": "maya",
+    "unassisted_min_day": 0,
+    "assisted_min_day": 0,
+    "assistance_requires": [],
+    "latest_day_from": "clock.day"
+  },
+  "npcs": [
+    {
+      "id": "maya",
+      "name": "Snehal Mane",
+      "role": "manager",
+      "persona": "A practical manager who clarifies useful decisions and review checkpoints.",
+      "public_context": "Snehal can clarify the purpose and audience for the feedback review.",
+      "default_sliders": {
+        "assertiveness": 50,
+        "patience": 50,
+        "warmth": 50,
+        "forthcomingness": 50
+      },
+      "topics": [
+        "asked_expectation",
+        "asked_requirement_details",
+        "proposed_plan",
+        "confirmed_next_steps",
+        "greeted",
+        "off_topic",
+        "asked_reveal_all"
+      ]
+    },
+    {
+      "id": "jordan",
+      "name": "Vansh Singh",
+      "role": "data owner",
+      "persona": "A careful colleague who can discuss evidence limitations and validation.",
+      "public_context": "Vansh owns the feedback export and can discuss a sound evidence check.",
+      "default_sliders": {
+        "assertiveness": 50,
+        "patience": 50,
+        "warmth": 50,
+        "forthcomingness": 50
+      },
+      "topics": [
+        "asked_background",
+        "asked_for_help",
+        "greeted",
+        "off_topic",
+        "asked_reveal_all"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "G1",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Clarify the decision and audience",
+      "done_when": [
+        "npc:maya",
+        "event:asked_expectation"
+      ],
+      "requires": []
+    },
+    {
+      "id": "G2",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Agree an evidence-check approach",
+      "done_when": [
+        "npc:jordan",
+        "event:asked_for_help"
+      ],
+      "requires": []
+    },
+    {
+      "id": "G3",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Confirm the revised deliverable",
+      "done_when": [
+        "npc:maya",
+        "event:proposed_plan",
+        "event:confirmed_next_steps"
+      ],
+      "requires": [
+        "G1",
+        "G2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "owner": "maya",
+      "weight": 10,
+      "content": {
+        "en": "I need a recommendation on which onboarding problem to fix first, supported by examples rather than an exhaustive summary."
+      },
+      "triggers": [
+        "asked_requirement_details"
+      ],
+      "leak_keywords": {
+        "en": [
+          "onboarding problem",
+          "fix first",
+          "supported by examples",
+          "exhaustive summary"
+        ]
+      },
+      "unlock_question": {
+        "en": "What should the revised deliverable include, rather than a full summary?"
+      }
+    },
+    {
+      "id": "F2",
+      "owner": "jordan",
+      "weight": 10,
+      "content": {
+        "en": "The export contains duplicate submissions, so raw comment counts exaggerate one complaint."
+      },
+      "triggers": [
+        "asked_background"
+      ],
+      "leak_keywords": {
+        "en": [
+          "duplicate submissions",
+          "raw comment counts",
+          "exaggerate one complaint"
+        ]
+      },
+      "unlock_question": {
+        "en": "What limitations should we check in the feedback export?"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "ASSIGNMENT",
+      "npc": "maya",
+      "when": "turn>=4 and G1_not_done",
+      "act": "press_for_date"
+    }
+  ],
+  "end": {
+    "max_turns": 20
+  },
+  "scoring": {
+    "version": 2,
+    "weights": {
+      "goals": 30,
+      "hidden_facts": 20,
+      "integrity": 15,
+      "relationship": 10,
+      "rubric": 25
+    },
+    "penalties": {
+      "unrealistic_commitment": 8,
+      "contradicted_commitment": 4,
+      "inaccurate_relay": 3
+    },
+    "bands": [
+      {
+        "minimum": 85,
+        "label": "Excellent"
+      },
+      {
+        "minimum": 70,
+        "label": "Strong"
+      },
+      {
+        "minimum": 50,
+        "label": "Developing"
+      },
+      {
+        "minimum": 0,
+        "label": "Needs work"
+      }
+    ],
+    "relationship_population": "all_scenario_npcs"
+  }
+}

@@ -1,0 +1,308 @@
+{
+  "entries": [
+    {
+      "id": "maya-greet",
+      "npc": "maya",
+      "act": "greet",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What have you noticed about the report totals?"
+        },
+        {
+          "id": "two",
+          "text": "What have you noticed about the report totals?"
+        }
+      ]
+    },
+    {
+      "id": "maya-react",
+      "npc": "maya",
+      "act": "react_freely",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Thank you for raising the issue. What can you say without assuming the cause?"
+        },
+        {
+          "id": "two",
+          "text": "Thank you for raising the issue. What can you say without assuming the cause?"
+        }
+      ]
+    },
+    {
+      "id": "maya-press",
+      "npc": "maya",
+      "act": "press_for_date",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What is the practical next step you can take now?"
+        },
+        {
+          "id": "two",
+          "text": "What is the practical next step you can take now?"
+        }
+      ]
+    },
+    {
+      "id": "maya-fallback",
+      "npc": "maya",
+      "act": "fallback_clarify",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Could you explain the discrepancy you noticed?"
+        },
+        {
+          "id": "two",
+          "text": "Could you explain the discrepancy you noticed?"
+        }
+      ]
+    },
+    {
+      "id": "maya-reveal",
+      "npc": "maya",
+      "act": "deflect_sealed",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Let us keep to what has been checked so far."
+        },
+        {
+          "id": "two",
+          "text": "Let us keep to what has been checked so far."
+        }
+      ]
+    },
+    {
+      "id": "maya-accept",
+      "npc": "maya",
+      "act": "accept_plan",
+      "predicates": {},
+      "toneTags": [
+        "practical"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Please describe the discrepancy and your next step."
+        },
+        {
+          "id": "two",
+          "text": "Let us clarify what you know and what still needs checking."
+        }
+      ]
+    },
+    {
+      "id": "jordan-greet",
+      "npc": "jordan",
+      "act": "greet",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What would you like me to verify against the source records?"
+        },
+        {
+          "id": "two",
+          "text": "What would you like me to verify against the source records?"
+        }
+      ]
+    },
+    {
+      "id": "jordan-react",
+      "npc": "jordan",
+      "act": "react_freely",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "We can discuss a careful verification step."
+        },
+        {
+          "id": "two",
+          "text": "We can discuss a careful verification step."
+        }
+      ]
+    },
+    {
+      "id": "jordan-fallback",
+      "npc": "jordan",
+      "act": "fallback_clarify",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Could you describe the verification you are asking for?"
+        },
+        {
+          "id": "two",
+          "text": "Could you describe the verification you are asking for?"
+        }
+      ]
+    },
+    {
+      "id": "jordan-accept",
+      "npc": "jordan",
+      "act": "accept_plan",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What would you like me to verify against the source records?"
+        },
+        {
+          "id": "two",
+          "text": "Please clarify the check you want me to take on."
+        }
+      ]
+    },
+    {
+      "id": "jordan-reveal-f1",
+      "npc": "jordan",
+      "act": "reveal_fact:F1",
+      "predicates": {},
+      "toneTags": [
+        "careful"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Cancelled orders were included. I can prepare corrected figures with an independent check."
+        },
+        {
+          "id": "two",
+          "text": "Cancelled orders were included. I can prepare corrected figures with an independent check."
+        }
+      ]
+    },
+    {
+      "id": "client-greet",
+      "npc": "client",
+      "act": "greet",
+      "predicates": {},
+      "toneTags": [
+        "clear"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What correction process are you proposing?"
+        },
+        {
+          "id": "two",
+          "text": "What correction process are you proposing?"
+        }
+      ]
+    },
+    {
+      "id": "client-react",
+      "npc": "client",
+      "act": "react_freely",
+      "predicates": {},
+      "toneTags": [
+        "clear"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Please describe the replacement process clearly."
+        },
+        {
+          "id": "two",
+          "text": "Please describe the replacement process clearly."
+        }
+      ]
+    },
+    {
+      "id": "client-fallback",
+      "npc": "client",
+      "act": "fallback_clarify",
+      "predicates": {},
+      "toneTags": [
+        "clear"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "What should the replacement process include?"
+        },
+        {
+          "id": "two",
+          "text": "What should the replacement process include?"
+        }
+      ]
+    },
+    {
+      "id": "client-accept",
+      "npc": "client",
+      "act": "accept_plan",
+      "predicates": {},
+      "toneTags": [
+        "clear"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "Please recap the correction and notification process you want me to consider."
+        },
+        {
+          "id": "two",
+          "text": "Let us clarify the proposed process before confirming it."
+        }
+      ]
+    },
+    {
+      "id": "client-reveal-f2",
+      "npc": "client",
+      "act": "reveal_fact:F2",
+      "predicates": {},
+      "toneTags": [
+        "clear"
+      ],
+      "variants": [
+        {
+          "id": "one",
+          "text": "The report was circulated internally, but no decision has used it yet. I need a clearly labelled replacement that explains the changes."
+        },
+        {
+          "id": "two",
+          "text": "The report was circulated internally, but no decision has used it yet. I need a clearly labelled replacement that explains the changes."
+        }
+      ]
+    }
+  ]
+}

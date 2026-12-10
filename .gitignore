@@ -1,0 +1,67 @@
+# Dependencies and generated web output
+node_modules/
+dist/
+build/
+.vite/
+*.log
+bundle-*.txt
+
+# Server-side secrets; keep the documented blank template tracked.
+.env
+.env.*
+!.env.example
+
+# Local API/demo state and paid-generation ledgers
+out/
+.worktrees/
+sessions/
+data/sessions/
+*.sqlite
+*.sqlite3
+*.db
+*.ledger
+*.ledger.json
+*-ledger.json
+*-budget.json
+
+# Personal conversation and audio data
+transcripts/
+audio/
+recordings/
+*.wav
+*.mp3
+*.webm
+*.ogg
+
+# Private key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+
+# Optional local voice runtime and Python artefacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+voice-sidecar/.venv/
+voice-sidecar/models/
+
+# Local agent/editor caches and generated evidence
+.codex-remote-attachments/
+evals/reports/
+graphify-out/
+.serena/
+
+# Local credentials and account settings
+/.codex/
+/.aws/
+/.ssh/
+.npmrc
+.pypirc
+credentials.json
+credentials-*.json
+service-account*.json
+*.token

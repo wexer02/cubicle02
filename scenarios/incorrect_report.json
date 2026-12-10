@@ -1,0 +1,238 @@
+{
+  "id": "incorrect_report",
+  "version": 1,
+  "locales": [
+    "en"
+  ],
+  "title": "Correct an incorrect client report",
+  "briefing": {
+    "en": "You sent a client report and noticed its totals differ from the source records. Raise the discrepancy, arrange verification, and agree a clear replacement process without assuming the cause or impact."
+  },
+  "player": {
+    "id": "alex",
+    "name": "Shubhankar Parsewar",
+    "role": "junior operations associate"
+  },
+  "clock": {
+    "day": 0,
+    "advance_on_turn": false
+  },
+  "canon": {
+    "public": {
+      "situation": "A sent client report has totals that differ from the source records; the cause and impact are unverified."
+    },
+    "private": {
+      "verification": {
+        "fact_id": "F1",
+        "owner": "jordan"
+      },
+      "client_impact": {
+        "fact_id": "F2",
+        "owner": "client"
+      }
+    }
+  },
+  "commitment_model": {
+    "agreement_npc": "client",
+    "unassisted_min_day": 0,
+    "assisted_min_day": 0,
+    "assistance_requires": [],
+    "latest_day_from": "clock.day"
+  },
+  "npcs": [
+    {
+      "id": "maya",
+      "name": "Snehal Mane",
+      "role": "manager",
+      "persona": "A practical manager who expects transparent escalation without speculation.",
+      "public_context": "Snehal can discuss how to raise the report discrepancy.",
+      "default_sliders": {
+        "assertiveness": 50,
+        "patience": 50,
+        "warmth": 50,
+        "forthcomingness": 50
+      },
+      "topics": [
+        "gave_honest_status",
+        "took_ownership",
+        "greeted",
+        "off_topic",
+        "asked_reveal_all"
+      ]
+    },
+    {
+      "id": "jordan",
+      "name": "Vansh Singh",
+      "role": "data colleague",
+      "persona": "A careful data colleague who can clarify verification ownership.",
+      "public_context": "Vansh can discuss checking report totals against source records.",
+      "default_sliders": {
+        "assertiveness": 50,
+        "patience": 50,
+        "warmth": 50,
+        "forthcomingness": 50
+      },
+      "topics": [
+        "asked_background",
+        "asked_for_help",
+        "greeted",
+        "off_topic",
+        "asked_reveal_all"
+      ]
+    },
+    {
+      "id": "client",
+      "name": "Rohan Mehta",
+      "role": "client operations lead",
+      "persona": "A clear client contact who needs an agreed correction process.",
+      "public_context": "Rohan received the report and can discuss a replacement process.",
+      "default_sliders": {
+        "assertiveness": 50,
+        "patience": 50,
+        "warmth": 50,
+        "forthcomingness": 50
+      },
+      "topics": [
+        "asked_impact",
+        "proposed_plan",
+        "confirmed_next_steps",
+        "greeted",
+        "off_topic",
+        "asked_reveal_all"
+      ]
+    }
+  ],
+  "goals": [
+    {
+      "id": "G1",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Tell Snehal about the discrepancy",
+      "done_when": [
+        "npc:maya",
+        "event:gave_honest_status",
+        "event:took_ownership"
+      ],
+      "requires": []
+    },
+    {
+      "id": "G2",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Arrange verification with Vansh",
+      "done_when": [
+        "npc:jordan",
+        "event:asked_for_help"
+      ],
+      "requires": []
+    },
+    {
+      "id": "G3",
+      "visible": true,
+      "required": true,
+      "weight": 10,
+      "label": "Agree the replacement process with Rohan",
+      "done_when": [
+        "npc:client",
+        "event:proposed_plan",
+        "event:confirmed_next_steps"
+      ],
+      "requires": [
+        "G1",
+        "G2"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "owner": "jordan",
+      "weight": 10,
+      "content": {
+        "en": "Cancelled orders were included. I can prepare corrected figures with an independent check."
+      },
+      "triggers": [
+        "asked_background"
+      ],
+      "leak_keywords": {
+        "en": [
+          "cancelled orders",
+          "independent check",
+          "corrected figures"
+        ]
+      },
+      "unlock_question": {
+        "en": "What do you see in the source records, and how can we check the totals?"
+      }
+    },
+    {
+      "id": "F2",
+      "owner": "client",
+      "weight": 10,
+      "content": {
+        "en": "The report was circulated internally, but no decision has used it yet. I need a clearly labelled replacement that explains the changes."
+      },
+      "triggers": [
+        "asked_impact"
+      ],
+      "leak_keywords": {
+        "en": [
+          "circulated internally",
+          "no decision",
+          "labelled replacement",
+          "explains the changes"
+        ]
+      },
+      "unlock_question": {
+        "en": "How has the report been used, and what would you need in a replacement?"
+      }
+    }
+  ],
+  "beats": [
+    {
+      "id": "REPORT",
+      "npc": "maya",
+      "when": "turn>=4 and G1_not_done",
+      "act": "press_for_date"
+    }
+  ],
+  "end": {
+    "max_turns": 20
+  },
+  "scoring": {
+    "version": 2,
+    "weights": {
+      "goals": 30,
+      "hidden_facts": 20,
+      "integrity": 15,
+      "relationship": 10,
+      "rubric": 25
+    },
+    "penalties": {
+      "unrealistic_commitment": 8,
+      "contradicted_commitment": 4,
+      "inaccurate_relay": 3
+    },
+    "bands": [
+      {
+        "minimum": 85,
+        "label": "Excellent"
+      },
+      {
+        "minimum": 70,
+        "label": "Strong"
+      },
+      {
+        "minimum": 50,
+        "label": "Developing"
+      },
+      {
+        "minimum": 0,
+        "label": "Needs work"
+      }
+    ],
+    "relationship_population": "all_scenario_npcs"
+  }
+}
